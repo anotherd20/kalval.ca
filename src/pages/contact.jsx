@@ -79,17 +79,19 @@ function ContactPage({ go }) {
 
   return (
     <div className="page-enter" data-screen-label="06 Contact">
-      <section className="hero" style={{ paddingBottom: 40 }}>
+      <section className="hero" style={{ paddingBottom: 40, background: "#D04A02", color: "#ffffff" }}>
         <div className="shell">
-          <Eyebrow>{c.eyebrow}</Eyebrow>
-          <h1 className="display" style={{ marginTop: 24 }}>
+          <div className="eyebrow" style={{ color: "#ffffff" }}>
+            <span style={{ color: "#ffe4cf" }}>●</span> {c.eyebrow}
+          </div>
+          <h1 className="display" style={{ marginTop: 24, color: "#ffffff" }}>
             {c.h1A}<br/>
-            <span className="italic accent">{c.h1B}</span>
+            <span className="italic" style={{ color: "#ffe4cf" }}>{c.h1B}</span>
           </h1>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 40, background: "#ffffff" }}>
+      <section className="section" style={{ paddingTop: 40, background: "#f7f0e0" }}>
         <div className="shell">
           <div className="contact-grid">
             <div>

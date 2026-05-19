@@ -9,7 +9,7 @@ function ServicesPage({ go }) {
   return (
     <div className="page-enter" data-screen-label="02 Services">
       {/* HERO */}
-      <section className="hero" style={{ paddingBottom: 40 }}>
+      <section className="hero" style={{ paddingBottom: 40, background: "#ffffff" }}>
         <div className="shell">
           <Eyebrow>{s.eyebrow}</Eyebrow>
           <h1 className="display" style={{ marginTop: 24, maxWidth: 16 + "ch" }}>
@@ -21,7 +21,7 @@ function ServicesPage({ go }) {
       </section>
 
       {/* SERVICE ROWS */}
-      <section className="section" style={{ paddingTop: 40 }}>
+      <section className="section" style={{ paddingTop: 40, background: "#fce5d0" }}>
         <div className="shell">
           <SectionHead
             eyebrow={s.practiceEyebrow}
@@ -174,7 +174,7 @@ function ServicesPage({ go }) {
       </section>
 
       {/* CTA */}
-      <section className="section" style={{ borderTop: "none" }}>
+      <section className="section" style={{ borderTop: "none", background: "#f7f0e0" }}>
         <div className="shell-narrow" style={{ textAlign: "center" }}>
           <h2 className="display">
             {s.finalA}<br/><span className="italic accent">{s.finalB}</span>

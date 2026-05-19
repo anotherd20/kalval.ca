@@ -6,7 +6,7 @@ function IndustriesPage({ go }) {
 
   return (
     <div className="page-enter" data-screen-label="04 Industries">
-      <section className="hero" style={{ paddingBottom: 40, background: "#ffffff" }}>
+      <section className="hero" style={{ paddingBottom: 40, background: "#f7f0e0" }}>
         <div className="shell">
           <Eyebrow>{i.eyebrow}</Eyebrow>
           <h1 className="display" style={{ marginTop: 24 }}>
@@ -31,14 +31,20 @@ function IndustriesPage({ go }) {
         </div>
       </section>
 
-      <section className="section" style={{ background: "var(--bg-deep)" }}>
+      <section className="section" style={{ background: "#D04A02", color: "#ffffff" }}>
         <div className="shell-narrow" style={{ textAlign: "center" }}>
-          <Eyebrow>{i.ctxEyebrow}</Eyebrow>
-          <h2 className="display" style={{ marginTop: 14 }}>
-            {i.ctxTitleA}<br/><span className="italic accent">{i.ctxTitleB}</span>
+          <div className="eyebrow" style={{ color: "#ffffff" }}>
+            <span style={{ color: "#ffe4cf" }}>●</span> {i.ctxEyebrow}
+          </div>
+          <h2 className="display" style={{ marginTop: 14, color: "#ffffff" }}>
+            {i.ctxTitleA}<br/><span className="italic" style={{ color: "#ffe4cf" }}>{i.ctxTitleB}</span>
           </h2>
-          <p className="lede" style={{ marginTop: 24, marginLeft: "auto", marginRight: "auto" }}>{i.ctxLede}</p>
-          <button className="btn" style={{ marginTop: 28 }} onClick={() => go("contact")}>
+          <p className="lede" style={{ marginTop: 24, marginLeft: "auto", marginRight: "auto", color: "#ffffff" }}>{i.ctxLede}</p>
+          <button
+            className="btn"
+            style={{ marginTop: 28, background: "#ffffff", color: "#D04A02", borderColor: "#ffffff" }}
+            onClick={() => go("contact")}
+          >
             {i.ctxCta} <Arrow/>
           </button>
         </div>

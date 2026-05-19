@@ -42,7 +42,7 @@ function HomePage({ go }) {
       </section>
 
       {/* CAPABILITIES + AFRICA MAP */}
-      <section className="section">
+      <section className="section" style={{ background: "#f7f0e0" }}>
         <div className="shell">
           <SectionHead
             eyebrow={h.practiceEyebrow}
@@ -153,7 +153,7 @@ function HomePage({ go }) {
       </section>
 
       {/* CTA */}
-      <section className="section" style={{ borderTop: "none" }}>
+      <section className="section" style={{ borderTop: "none", background: "#f7f0e0" }}>
         <div className="shell-narrow" style={{ textAlign: "center" }}>
           <h2 className="display">
             {h.finalCtaA}<br/>
