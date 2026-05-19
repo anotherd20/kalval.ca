@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KalVal — KV double-chevron iterations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1245;
+    --ink-soft: #3a2a64;
+    --accent: #ff7a1f;
+    --accent-deep: #c54a08;
+    --cream: #f6ecd9;
+    --paper: #fbf3e0;
+    --rule: rgba(29, 18, 69, 0.16);
+  }
+  body {
+    margin: 0;
+    background: #e9e2d0;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+  }
+  .logo-card {
+    width: 100%; height: 100%;
+    display: grid; grid-template-rows: 1fr auto;
+    background: var(--paper);
+  }
+  .logo-card.dark { background: var(--ink); color: var(--cream); }
+  .stage {
+    display: flex; align-items: center; justify-content: center;
+    padding: 22px; overflow: hidden;
+  }
+  .caption {
+    padding: 12px 18px;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(29,18,69,0.55);
+  }
+  .dark .caption { border-color: rgba(246,236,217,0.18); color: rgba(246,236,217,0.55); }
+  .caption .name {
+    font-family: 'Instrument Serif', serif;
+    text-transform: none; letter-spacing: 0;
+    font-size: 14px; font-style: italic;
+    color: var(--ink);
+  }
+  .dark .caption .name { color: var(--cream); }
+  .swatch-mini { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch-mini .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+  .page-head { padding: 36px 48px 16px; max-width: 1320px; margin: 0 auto; }
+  .page-head h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px; margin: 0; letter-spacing: -0.015em;
+  }
+  .page-head h1 .it { font-style: italic; color: var(--accent-deep); }
+  .page-head p { margin: 10px 0 0; max-width: 60ch; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>KalVal · KV double-chevron — <span class="it">short-form iterations</span></h1>
+  <p>Ten variations on 2.5 — the double chevron — combined with KV as the short-form monogram. Each card shows a different way the K, V and double-chevron motif can lock together. Last two are mark-only for favicon/avatar use.</p>
+</div>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<script type="text/babel">
+function Card({ caption, dark, children }) {
+  return (
+    <div className={`logo-card ${dark ? "dark" : ""}`}>
+      <div className="stage">{children}</div>
+      <div className="caption">
+        <span className="swatch-mini"><span className="dot"></span> {caption}</span>
+        <span className="name">KalVal</span>
+      </div>
+    </div>
+  );
+}
+
+// === Double-chevron primitive ===
+// Two stacked V strokes — top solid accent, bottom faded.
+function DoubleChev({ size = 80, color = "var(--accent)", inverse = false, fade = 0.45 }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} fill="none" style={{ display: "block" }}>
+      <path d="M 16 24 L 50 70 L 84 24" stroke={color} strokeWidth="13" strokeLinejoin="round" strokeLinecap="round"/>
+      <path d="M 16 50 L 50 96 L 84 50" stroke={color} strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" opacity={fade}/>
+    </svg>
+  );
+}
+
+// Single chevron variant
+function SingleChev({ size = 80, color = "var(--accent)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} fill="none" style={{ display: "block" }}>
+      <path d="M 16 32 L 50 86 L 84 32" stroke={color} strokeWidth="13" strokeLinejoin="round" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+// ============== Variants ==============
+
+// A — KV side-by-side, with V replaced by the double chevron (compact mark)
+function MarkA({ size = 110, dark }) {
+  const bg = dark ? "var(--cream)" : "var(--ink)";
+  const fg = dark ? "var(--ink)" : "var(--cream)";
+  return (
+    <div style={{
+      display: "inline-flex", alignItems: "center",
+      background: bg, color: fg,
+      padding: `${size * 0.18}px ${size * 0.22}px`,
+      borderRadius: 14,
+    }}>
+      <span style={{
+        fontFamily: "'Space Grotesk', sans-serif",
+        fontWeight: 700,
+        fontSize: size * 0.88,
+        lineHeight: 1,
+        letterSpacing: "-0.04em",
+      }}>K</span>
+      <span style={{ marginLeft: -size * 0.05, marginRight: -size * 0.05 }}>
+        <DoubleChev size={size * 0.78} color="var(--accent)"/>
+      </span>
+    </div>
+  );
+}
+
+// B — Letter K (serif italic feel) + double-chevron as V — flat lockup
+function MarkB({ size = 100, dark }) {
+  const k = dark ? "var(--cream)" : "var(--ink)";
+  return (
+    <div style={{ display: "inline-flex", alignItems: "center", gap: 0 }}>
+      <span style={{
+        fontFamily: "'Instrument Serif', serif",
+        fontSize: size,
+        lineHeight: 0.95,
+        color: k,
+      }}>K</span>
+      <DoubleChev size={size * 0.82} color="var(--accent-deep)"/>
+    </div>
+  );
+}
+
+// C — Circle frame, KV side-by-side inside (uses chevron logic only on V)
+function MarkC({ size = 120, dark }) {
+  const bg = dark ? "var(--cream)" : "var(--ink)";
+  const fg = dark ? "var(--ink)" : "var(--cream)";
+  const accentCol = dark ? "var(--accent-deep)" : "var(--accent)";
+  return (
+    <svg viewBox="0 0 120 120" width={size} height={size}>
+      <circle cx="60" cy="60" r="58" fill={bg}/>
+      <text x="36" y="84" fontFamily="'Space Grotesk', sans-serif" fontSize="72" fontWeight="700" fill={fg} textAnchor="middle">K</text>
+      <g transform="translate(56, 26) scale(0.62)">
+        <path d="M 16 24 L 50 70 L 84 24" stroke={accentCol} strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" fill="none"/>
+        <path d="M 16 50 L 50 96 L 84 50" stroke={accentCol} strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" fill="none" opacity="0.5"/>
+      </g>
+    </svg>
+  );
+}
+
+// D — Stacked KV: K above V (V is the double chevron)
+function MarkD({ size = 110 }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: -6 }}>
+      <span style={{
+        fontFamily: "'Space Grotesk', sans-serif",
+        fontWeight: 700,
+        fontSize: size * 0.7,
+        lineHeight: 1,
+        letterSpacing: "-0.04em",
+        color: "var(--ink)",
+      }}>K</span>
+      <DoubleChev size={size * 0.72} color="var(--accent-deep)" fade={0.45}/>
+    </div>
+  );
+}
+
+// E — Rounded square plate with KV inside
+function MarkE({ size = 120, dark }) {
+  const bg = dark ? "var(--cream)" : "var(--ink)";
+  const fg = dark ? "var(--ink)" : "var(--cream)";
+  const accentCol = dark ? "var(--accent-deep)" : "var(--accent)";
+  return (
+    <svg viewBox="0 0 120 120" width={size} height={size}>
+      <rect x="2" y="2" width="116" height="116" rx="18" fill={bg}/>
+      <text x="38" y="80" fontFamily="'Space Grotesk', sans-serif" fontSize="68" fontWeight="700" fill={fg} textAnchor="middle">K</text>
+      <g transform="translate(58, 30) scale(0.58)">
+        <path d="M 16 24 L 50 70 L 84 24" stroke={accentCol} strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" fill="none"/>
+        <path d="M 16 50 L 50 96 L 84 50" stroke={accentCol} strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" fill="none" opacity="0.5"/>
+      </g>
+    </svg>
+  );
+}
+
+// F — K with the double-chevron extending diagonally as the V's leg (ligature feel)
+function MarkF({ size = 130 }) {
+  return (
+    <svg viewBox="0 0 160 110" width={size * 1.45} height={size}>
+      {/* K letter — drawn as a vertical bar + two diagonals */}
+      <rect x="10" y="6" width="14" height="98" fill="var(--ink)"/>
+      <path d="M 22 56 L 64 6 L 84 6 L 36 56 L 22 56 Z" fill="var(--ink)"/>
+      <path d="M 22 56 L 64 104 L 84 104 L 36 56 L 22 56 Z" fill="var(--ink)"/>
+      {/* Double chevron V — accent */}
+      <g transform="translate(78, 6)">
+        <path d="M 6 14 L 36 60 L 66 14" stroke="var(--accent-deep)" strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" fill="none"/>
+        <path d="M 6 40 L 36 86 L 66 40" stroke="var(--accent-deep)" strokeWidth="13" strokeLinejoin="round" strokeLinecap="round" fill="none" opacity="0.45"/>
+      </g>
+    </svg>
+  );
+}
+
+// ============== Lockups (mark + wordmark) ==============
+
+function Lockup({ mark, dark, fullWord = true }) {
+  return (
+    <div style={{ display: "inline-flex", alignItems: "center", gap: 18 }}>
+      {mark}
+      {fullWord && (
+        <div style={{
+          fontFamily: "'Instrument Serif', serif",
+          fontSize: 54,
+          lineHeight: 1,
+          letterSpacing: "-0.01em",
+          color: dark ? "var(--cream)" : "var(--ink)",
+        }}>
+          Kal<span style={{ fontStyle: "italic", color: dark ? "var(--accent)" : "var(--accent-deep)" }}>V</span>al
+        </div>
+      )}
+    </div>
+  );
+}
+
+const VARIANTS = [
+  { id: "v1",  caption: "2.5a · KV block · plate", render: () => (
+      <Lockup mark={<MarkA size={100}/>}/>
+  )},
+  { id: "v2",  caption: "2.5b · KV block · on dark", dark: true, render: () => (
+      <Lockup dark mark={<MarkA size={100} dark/>}/>
+  )},
+  { id: "v3",  caption: "2.5c · Serif K + chevron V · flat", render: () => (
+      <Lockup mark={<MarkB size={88}/>}/>
+  )},
+  { id: "v4",  caption: "2.5d · KV in circle frame", render: () => (
+      <Lockup mark={<MarkC size={110}/>}/>
+  )},
+  { id: "v5",  caption: "2.5e · Stacked K over V chevron", render: () => (
+      <Lockup mark={<MarkD size={96}/>}/>
+  )},
+  { id: "v6",  caption: "2.5f · Rounded-square KV", render: () => (
+      <Lockup mark={<MarkE size={110}/>}/>
+  )},
+  { id: "v7",  caption: "2.5g · Geometric K + chevron · ligature", render: () => (
+      <MarkF size={110}/>
+  )},
+  { id: "v8",  caption: "2.5h · Circle KV · on dark", dark: true, render: () => (
+      <Lockup dark mark={<MarkC size={110} dark/>}/>
+  )},
+  { id: "v9",  caption: "2.5i · Mark only · circle (favicon)", render: () => (
+      <MarkC size={160}/>
+  )},
+  { id: "v10", caption: "2.5j · Mark only · rounded square (favicon)", render: () => (
+      <MarkE size={160}/>
+  )},
+];
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="kv-chev" title="KV double-chevron — short-form iterations">
+        {VARIANTS.map(c => (
+          <DCArtboard key={c.id} id={c.id} label={c.caption} width={580} height={320}>
+            <Card caption={c.caption} dark={c.dark}>{c.render()}</Card>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

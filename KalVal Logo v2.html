@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KalVal — Monogram Iterations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1245;
+    --ink-soft: #3a2a64;
+    --accent: #ff7a1f;
+    --accent-deep: #c54a08;
+    --cream: #f6ecd9;
+    --paper: #fbf3e0;
+    --rule: rgba(29, 18, 69, 0.16);
+  }
+  body {
+    margin: 0;
+    background: #e9e2d0;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+  }
+
+  .logo-card {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--paper);
+  }
+  .logo-card.dark { background: var(--ink); color: var(--cream); }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+
+  .caption {
+    padding: 12px 18px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(29,18,69,0.55);
+  }
+  .dark .caption { border-color: rgba(246,236,217,0.18); color: rgba(246,236,217,0.55); }
+  .caption .name {
+    font-family: 'Instrument Serif', serif;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 14px;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .dark .caption .name { color: var(--cream); }
+  .swatch-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-mini .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ===== Layout containers ===== */
+  .horiz {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .compact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* ===== Wordmarks ===== */
+  .wm-serif {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .wm-serif .v { font-style: italic; color: var(--accent-deep); }
+  .wm-small {
+    font-family: 'Instrument Serif', serif;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.005em;
+  }
+  .wm-small .v { font-style: italic; color: var(--accent-deep); }
+  .wm-uppercase {
+    font-family: 'Instrument Serif', serif;
+    font-size: 24px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .wm-uppercase .v { font-style: italic; color: var(--accent-deep); }
+
+  .page-head {
+    padding: 36px 48px 16px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .page-head h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+  .page-head h1 .it { font-style: italic; color: var(--accent-deep); }
+  .page-head p {
+    margin: 10px 0 0;
+    max-width: 60ch;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>KalVal monogram — <span class="it">iterations</span></h1>
+  <p>Eight variations on the KV mark — shape, weight, spacing, negative-space and layout. Each shown on light. The last two are mark-only (no wordmark), suitable as a favicon or social avatar.</p>
+</div>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<script type="text/babel">
+function Card({ caption, dark, children }) {
+  return (
+    <div className={`logo-card ${dark ? "dark" : ""}`}>
+      <div className="stage">{children}</div>
+      <div className="caption">
+        <span className="swatch-mini"><span className="dot"></span> {caption}</span>
+        <span className="name">KalVal</span>
+      </div>
+    </div>
+  );
+}
+
+// ============== Monogram shapes ==============
+
+// A — original — solid ink circle, K + italic V inside
+function MonoA({ size = 92, inverse }) {
+  const bg = inverse ? "var(--cream)" : "var(--ink)";
+  const k = inverse ? "var(--ink)" : "var(--cream)";
+  const v = inverse ? "var(--accent-deep)" : "var(--accent)";
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: "50%",
+      background: bg, color: k,
+      display: "flex", alignItems: "center", justifyContent: "center",
+      fontFamily: "'Instrument Serif', serif",
+      fontSize: size * 0.62, lineHeight: 1,
+    }}>
+      <span style={{ transform: "translateX(6%)" }}>K</span>
+      <span style={{ fontStyle: "italic", color: v, transform: "translateX(-6%)" }}>V</span>
+    </div>
+  );
+}
+
+// B — outlined circle, ink K + accent V
+function MonoB({ size = 92 }) {
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: "50%",
+      background: "transparent",
+      border: "2px solid var(--ink)",
+      color: "var(--ink)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      fontFamily: "'Instrument Serif', serif",
+      fontSize: size * 0.6, lineHeight: 1,
+    }}>
+      <span style={{ transform: "translateX(6%)" }}>K</span>
+      <span style={{ fontStyle: "italic", color: "var(--accent-deep)", transform: "translateX(-6%)" }}>V</span>
+    </div>
+  );
+}
+
+// C — rounded square instead of circle
+function MonoC({ size = 92 }) {
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: 14,
+      background: "var(--ink)",
+      color: "var(--cream)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      fontFamily: "'Instrument Serif', serif",
+      fontSize: size * 0.62, lineHeight: 1,
+    }}>
+      <span style={{ transform: "translateX(6%)" }}>K</span>
+      <span style={{ fontStyle: "italic", color: "var(--accent)", transform: "translateX(-6%)" }}>V</span>
+    </div>
+  );
+}
+
+// D — accent-filled circle, ink K + cream V (color-inverted)
+function MonoD({ size = 92 }) {
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: "50%",
+      background: "var(--accent)",
+      color: "var(--ink)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      fontFamily: "'Instrument Serif', serif",
+      fontSize: size * 0.62, lineHeight: 1,
+    }}>
+      <span style={{ transform: "translateX(6%)" }}>K</span>
+      <span style={{ fontStyle: "italic", color: "var(--paper)", transform: "translateX(-6%)" }}>V</span>
+    </div>
+  );
+}
+
+// E — negative-space V cut from K. Built with SVG.
+function MonoE({ size = 92 }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size}>
+      <circle cx="50" cy="50" r="48" fill="var(--ink)"/>
+      <text
+        x="36" y="74"
+        fontFamily="'Instrument Serif', serif"
+        fontSize="78"
+        fill="var(--cream)"
+        textAnchor="middle"
+      >K</text>
+      <text
+        x="64" y="74"
+        fontFamily="'Instrument Serif', serif"
+        fontSize="78"
+        fontStyle="italic"
+        fill="var(--accent)"
+        textAnchor="middle"
+      >V</text>
+    </svg>
+  );
+}
+
+// F — bracket form: tall K with the V's diagonal extending out as accent stroke.
+function MonoF({ size = 92 }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size}>
+      <rect x="2" y="2" width="96" height="96" rx="6" fill="none" stroke="var(--ink)" strokeWidth="2"/>
+      <text
+        x="50" y="74"
+        fontFamily="'Instrument Serif', serif"
+        fontSize="76"
+        fill="var(--ink)"
+        textAnchor="middle"
+      >K</text>
+      <text
+        x="68" y="86"
+        fontFamily="'Instrument Serif', serif"
+        fontSize="42"
+        fontStyle="italic"
+        fill="var(--accent-deep)"
+        textAnchor="middle"
+      >v</text>
+    </svg>
+  );
+}
+
+// G — stacked: K above italic V within circle, ligature feeling
+function MonoG({ size = 96 }) {
+  return (
+    <div style={{
+      width: size, height: size, borderRadius: "50%",
+      background: "var(--ink)", color: "var(--cream)",
+      display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+      fontFamily: "'Instrument Serif', serif",
+      fontSize: size * 0.42, lineHeight: 0.95,
+    }}>
+      <span>K</span>
+      <span style={{ fontStyle: "italic", color: "var(--accent)", marginTop: -size * 0.08 }}>V</span>
+    </div>
+  );
+}
+
+// H — wide pill / horizontal lozenge
+function MonoH({ width = 130, height = 64 }) {
+  return (
+    <div style={{
+      width, height,
+      borderRadius: height / 2,
+      background: "var(--ink)",
+      color: "var(--cream)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      fontFamily: "'Instrument Serif', serif",
+      fontSize: height * 0.7, lineHeight: 1,
+    }}>
+      <span style={{ transform: "translateX(8%)" }}>K</span>
+      <span style={{ fontStyle: "italic", color: "var(--accent)", transform: "translateX(-8%)" }}>V</span>
+    </div>
+  );
+}
+
+// ============== Combinations rendered as artboards ==============
+const VARIANTS = [
+  // 3.1 — original baseline (recap)
+  { id: "v1", caption: "3.1 · Original · circle, serif", render: () => (
+      <div className="horiz">
+        <MonoA size={96}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.2 — outlined circle
+  { id: "v2", caption: "3.2 · Outline · lighter mark", render: () => (
+      <div className="horiz">
+        <MonoB size={96}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.3 — rounded square
+  { id: "v3", caption: "3.3 · Rounded square · more contemporary", render: () => (
+      <div className="horiz">
+        <MonoC size={92}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.4 — accent-filled circle
+  { id: "v4", caption: "3.4 · Accent fill · warm-led", render: () => (
+      <div className="horiz">
+        <MonoD size={92}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.5 — negative-space cut
+  { id: "v5", caption: "3.5 · Negative-space · cleaner", render: () => (
+      <div className="horiz">
+        <MonoE size={96}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.6 — Stacked vertically (mark above wordmark)
+  { id: "v6", caption: "3.6 · Vertical lockup · stationery", render: () => (
+      <div className="stack">
+        <MonoA size={84}/>
+        <div className="wm-uppercase">KAL<span className="v">V</span>AL</div>
+      </div>
+  )},
+
+  // 3.7 — KV stacked inside emblem
+  { id: "v7", caption: "3.7 · Stacked KV · ligature", render: () => (
+      <div className="horiz">
+        <MonoG size={96}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.8 — Compact: small mark + smaller wordmark (favicon-friendly inline)
+  { id: "v8", caption: "3.8 · Compact lockup · dense layouts", render: () => (
+      <div className="compact">
+        <MonoA size={58}/>
+        <div className="wm-small">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.9 — Wide pill mark + wordmark
+  { id: "v9", caption: "3.9 · Pill mark · horizontal", render: () => (
+      <div className="horiz">
+        <MonoH width={130} height={64}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.10 — Bracket: K dominant, small italic v floating
+  { id: "v10", caption: "3.10 · Bracket K with floating v", render: () => (
+      <div className="horiz">
+        <MonoF size={96}/>
+        <div className="wm-serif">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+
+  // 3.11 — Mark only (favicon/avatar) — solid
+  { id: "v11", caption: "3.11 · Mark only · favicon", render: () => (
+      <MonoA size={140}/>
+  )},
+
+  // 3.12 — Mark only — negative-space
+  { id: "v12", caption: "3.12 · Mark only · negative space", render: () => (
+      <MonoE size={140}/>
+  )},
+];
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="mono" title="Monogram iterations" subtitle="All on cream — pick a direction and I'll prepare clean SVG variants for nav, footer and favicon.">
+        {VARIANTS.map(c => (
+          <DCArtboard key={c.id} id={c.id} label={c.caption} width={460} height={300}>
+            <Card caption={c.caption}>{c.render()}</Card>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

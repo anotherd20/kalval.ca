@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KalVal — 2.5 variances</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Archivo:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1245;
+    --ink-soft: #3a2a64;
+    --accent: #ff7a1f;
+    --accent-deep: #c54a08;
+    --cream: #f6ecd9;
+    --paper: #fbf3e0;
+    --rule: rgba(29, 18, 69, 0.16);
+  }
+  body { margin: 0; background: #e9e2d0; font-family: 'Manrope', sans-serif; color: var(--ink); }
+  .logo-card { width: 100%; height: 100%; display: grid; grid-template-rows: 1fr auto; background: var(--paper); }
+  .logo-card.dark { background: var(--ink); color: var(--cream); }
+  .logo-card.accent { background: var(--accent); color: var(--ink); }
+  .logo-card.cream-deep { background: #e9e2d0; }
+  .stage { display: flex; align-items: center; justify-content: center; padding: 24px; overflow: hidden; }
+  .caption {
+    padding: 12px 18px;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(29,18,69,0.55);
+  }
+  .dark .caption { border-color: rgba(246,236,217,0.18); color: rgba(246,236,217,0.55); }
+  .accent .caption { border-color: rgba(29,18,69,0.18); color: rgba(29,18,69,0.65); }
+  .caption .name { font-family: 'Instrument Serif', serif; text-transform: none; letter-spacing: 0; font-size: 14px; font-style: italic; color: inherit; }
+  .swatch-mini { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch-mini .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+
+  .page-head { padding: 36px 48px 16px; max-width: 1320px; margin: 0 auto; }
+  .page-head h1 { font-family: 'Instrument Serif', serif; font-size: 48px; margin: 0; letter-spacing: -0.015em; }
+  .page-head h1 .it { font-style: italic; color: var(--accent-deep); }
+  .page-head p { margin: 10px 0 0; max-width: 60ch; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>KalVal · 2.5 — <span class="it">variances</span></h1>
+  <p>Twelve variances on the chosen direction: <em>Kal · double-chevron-V · al</em>. Different weights, chevron sizes, color treatments, and backgrounds. Pick the closest one and I'll finalize and ship.</p>
+</div>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<script type="text/babel">
+function Card({ caption, dark, accent, creamDeep, children }) {
+  const cls = dark ? "dark" : accent ? "accent" : creamDeep ? "cream-deep" : "";
+  return (
+    <div className={`logo-card ${cls}`}>
+      <div className="stage">{children}</div>
+      <div className="caption">
+        <span className="swatch-mini"><span className="dot"></span> {caption}</span>
+        <span className="name">KalVal</span>
+      </div>
+    </div>
+  );
+}
+
+// Double chevron primitive — base
+function DoubleChev({ size = 80, color = "var(--accent)", echo = 0.45, sw = 13 }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} fill="none" style={{ display: "block", overflow: "visible" }}>
+      <path d="M 16 30 L 50 76 L 84 30" stroke={color} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round"/>
+      <path d="M 16 56 L 50 102 L 84 56" stroke={color} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round" opacity={echo}/>
+    </svg>
+  );
+}
+
+// Triple-chevron for one variant
+function TripleChev({ size = 80, color = "var(--accent)", sw = 11 }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} fill="none" style={{ display: "block", overflow: "visible" }}>
+      <path d="M 16 22 L 50 64 L 84 22" stroke={color} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round"/>
+      <path d="M 16 44 L 50 86 L 84 44" stroke={color} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round" opacity={0.6}/>
+      <path d="M 16 66 L 50 108 L 84 66" stroke={color} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round" opacity={0.3}/>
+    </svg>
+  );
+}
+
+// Wordmark constructor — "Kal" + Chev + "al"
+function Lockup({
+  Chev = DoubleChev,
+  chevSize = 70,
+  chevColor = "var(--accent-deep)",
+  baseColor = "var(--ink)",
+  alColor,
+  italic = true,
+  font = "'Space Grotesk', sans-serif",
+  weight = 700,
+  size = 84,
+  tracking = "-0.03em",
+  chevSw = 13,
+  echo = 0.45,
+}) {
+  const finalAl = alColor || chevColor;
+  return (
+    <div style={{
+      fontFamily: font,
+      fontWeight: weight,
+      fontSize: size,
+      lineHeight: 1,
+      letterSpacing: tracking,
+      color: baseColor,
+      display: "inline-flex",
+      alignItems: "center",
+    }}>
+      <span>Kal</span>
+      <span style={{ margin: `0 ${-chevSize * 0.13}px`, display: "inline-flex" }}>
+        <Chev size={chevSize} color={chevColor} sw={chevSw} echo={echo}/>
+      </span>
+      <span style={{ fontStyle: italic ? "italic" : "normal", color: finalAl }}>al</span>
+    </div>
+  );
+}
+
+// ============== Variances ==============
+
+const VARIANTS = [
+  { id: "v1",  caption: "2.5 · Original — Space Grotesk 700, deep accent", render: () => (
+      <Lockup/>
+  )},
+
+  { id: "v2",  caption: "2.5 · Bright orange chevron", render: () => (
+      <Lockup chevColor="var(--accent)" alColor="var(--accent-deep)"/>
+  )},
+
+  { id: "v3",  caption: "2.5 · Both colors — chevron solid + al italic", render: () => (
+      <Lockup chevColor="var(--accent)" alColor="var(--accent-deep)" italic={true} echo={0.55}/>
+  )},
+
+  { id: "v4",  caption: "2.5 · No italic — single weight 'al'", render: () => (
+      <Lockup italic={false}/>
+  )},
+
+  { id: "v5",  caption: "2.5 · Heavier — Archivo Black 900", render: () => (
+      <Lockup font="'Archivo', sans-serif" weight={900} chevSw={15}/>
+  )},
+
+  { id: "v6",  caption: "2.5 · Rounder — Manrope 800", render: () => (
+      <Lockup font="'Manrope', sans-serif" weight={800}/>
+  )},
+
+  { id: "v7",  caption: "2.5 · Larger chevron, more dominant", render: () => (
+      <Lockup chevSize={92} chevSw={15}/>
+  )},
+
+  { id: "v8",  caption: "2.5 · Tighter — smaller chevron, closer kerning", render: () => (
+      <Lockup chevSize={56} chevSw={11}/>
+  )},
+
+  { id: "v9",  caption: "2.5 · Triple chevron — more rhythmic", render: () => (
+      <Lockup Chev={TripleChev} chevSize={70} chevSw={10}/>
+  )},
+
+  { id: "v10", caption: "2.5 · Monochrome — single ink color", render: () => (
+      <Lockup chevColor="var(--ink)" alColor="var(--ink)" italic={false} echo={0.35}/>
+  )},
+
+  { id: "v11", caption: "2.5 · On dark — cream + accent chevron", dark: true, render: () => (
+      <Lockup baseColor="var(--cream)" chevColor="var(--accent)" alColor="var(--accent)"/>
+  )},
+
+  { id: "v12", caption: "2.5 · On accent — ink chevron + deep ink wordmark", accent: true, render: () => (
+      <Lockup baseColor="var(--ink)" chevColor="var(--ink)" alColor="var(--ink)" italic={true} echo={0.4}/>
+  )},
+];
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="v25" title="2.5 — double-chevron variances">
+        {VARIANTS.map(c => (
+          <DCArtboard key={c.id} id={c.id} label={c.caption} width={620} height={320}>
+            <Card caption={c.caption} dark={c.dark} accent={c.accent} creamDeep={c.creamDeep}>{c.render()}</Card>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

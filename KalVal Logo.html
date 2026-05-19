@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KalVal — Logo Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1245;
+    --ink-soft: #3a2a64;
+    --accent: #ff7a1f;
+    --accent-deep: #c54a08;
+    --cream: #f6ecd9;
+    --paper: #fbf3e0;
+    --rule: rgba(29, 18, 69, 0.16);
+  }
+  body {
+    margin: 0;
+    background: #e9e2d0;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+  }
+
+  /* === Common logo card === */
+  .logo-card {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--paper);
+  }
+  .logo-card.dark { background: var(--ink); color: var(--cream); }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  .caption {
+    padding: 14px 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(29,18,69,0.55);
+  }
+  .dark .caption { border-color: rgba(246,236,217,0.18); color: rgba(246,236,217,0.55); }
+  .caption .name {
+    font-family: 'Instrument Serif', serif;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 16px;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .dark .caption .name { color: var(--cream); }
+  .swatch-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-mini .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ====== LOGO 01 — wordmark, serif, italic V ====== */
+  .logo-serif {
+    font-family: 'Instrument Serif', serif;
+    font-size: 110px;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .logo-serif .v { font-style: italic; color: var(--accent-deep); }
+
+  /* ====== LOGO 02 — geometric sans, chevron V ====== */
+  .logo-sans {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 92px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    display: inline-flex;
+    align-items: center;
+  }
+  .logo-sans .chev {
+    width: 64px;
+    height: 64px;
+    margin: 0 -10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+
+  /* ====== LOGO 03 — monogram emblem ====== */
+  .mono-emblem {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .mono-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-family: 'Instrument Serif', serif;
+  }
+  .mono-circle .k {
+    font-size: 70px;
+    line-height: 1;
+    transform: translateX(7px);
+  }
+  .mono-circle .v {
+    font-size: 70px;
+    line-height: 1;
+    font-style: italic;
+    color: var(--accent);
+    transform: translateX(-7px);
+  }
+  .mono-emblem .wm {
+    font-family: 'Instrument Serif', serif;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .mono-emblem .wm .v { font-style: italic; color: var(--accent-deep); }
+
+  /* ====== LOGO 04 — symbol + wordmark, vertical ====== */
+  .stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .stamp-symbol {
+    width: 90px;
+    height: 90px;
+    position: relative;
+  }
+  .stamp .wm {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 58px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .stamp .wm .v {
+    font-style: italic;
+    color: var(--accent-deep);
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+  }
+
+  /* ====== LOGO 05 — bold sans heavy, accent block ====== */
+  .block {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 84px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .block .kal {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 14px 18px 12px;
+  }
+  .block .val {
+    background: var(--accent);
+    color: var(--ink);
+    padding: 14px 18px 12px;
+    font-style: italic;
+  }
+  .dark .block .kal { background: var(--cream); color: var(--ink); }
+
+  /* ====== LOGO 06 — minimal, slab with mark ====== */
+  .slab {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .slab-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .slab-mark {
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    transform: translateY(2px);
+  }
+  .slab-wm {
+    font-family: 'Instrument Serif', serif;
+    font-size: 84px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .slab-wm .v { font-style: italic; color: var(--accent-deep); }
+  .slab-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(29,18,69,0.5);
+    margin-left: 28px;
+  }
+  .dark .slab-meta { color: rgba(246,236,217,0.5); }
+
+  /* Page heading */
+  .page-head {
+    padding: 40px 48px 20px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .page-head h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+  .page-head h1 .it { font-style: italic; color: var(--accent-deep); }
+  .page-head p {
+    margin: 10px 0 0;
+    max-width: 56ch;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>KalVal <span class="it">logo</span> directions</h1>
+  <p>Six concepts, each shown on cream and on dark. Tell me which one feels closest to your napkin and I'll refine it (proportions, weight, monogram tuning) and produce the final svg.</p>
+</div>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<script type="text/babel">
+function Card({ caption, dark, children }) {
+  return (
+    <div className={`logo-card ${dark ? "dark" : ""}`}>
+      <div className="stage">{children}</div>
+      <div className="caption">
+        <span className="swatch-mini"><span className="dot"></span> {caption}</span>
+        <span className="name">KalVal</span>
+      </div>
+    </div>
+  );
+}
+
+// SVG mark — abstract acacia / chevron / Mt mark for the stamp logo
+function StampSymbol({ inverse }) {
+  const stroke = inverse ? "var(--cream)" : "var(--ink)";
+  const fill = "var(--accent)";
+  return (
+    <svg viewBox="0 0 100 100" width="90" height="90">
+      <circle cx="50" cy="50" r="46" fill="none" stroke={stroke} strokeWidth="2"/>
+      <path d="M 28 70 L 50 24 L 72 70 Z" fill={fill}/>
+      <path d="M 50 24 L 50 70" stroke={stroke} strokeWidth="2"/>
+    </svg>
+  );
+}
+
+// SVG chevron for logo 02
+function ChevSymbol() {
+  return (
+    <svg viewBox="0 0 100 100" width="64" height="64" style={{ display: "block" }}>
+      <path d="M 14 18 L 50 86 L 86 18 L 70 18 L 50 56 L 30 18 Z" fill="currentColor"/>
+    </svg>
+  );
+}
+
+const CONCEPTS = [
+  { id: "serif-light",  caption: "01 · Serif wordmark",          dark: false, render: () => (
+      <div className="logo-serif">Kal<span className="v">V</span>al</div>
+  )},
+  { id: "serif-dark",   caption: "01 · on dark",                 dark: true,  render: () => (
+      <div className="logo-serif" style={{ color: "var(--cream)" }}>Kal<span className="v" style={{ color: "var(--accent)" }}>V</span>al</div>
+  )},
+
+  { id: "sans-chev",    caption: "02 · Sans + chevron V",        dark: false, render: () => (
+      <div className="logo-sans">
+        <span>Kal</span>
+        <span className="chev"><ChevSymbol/></span>
+        <span style={{ color: "var(--accent-deep)", fontStyle: "italic" }}>al</span>
+      </div>
+  )},
+  { id: "sans-chev-dk", caption: "02 · on dark",                 dark: true,  render: () => (
+      <div className="logo-sans" style={{ color: "var(--cream)" }}>
+        <span>Kal</span>
+        <span className="chev" style={{ color: "var(--accent)" }}><ChevSymbol/></span>
+        <span style={{ color: "var(--accent)", fontStyle: "italic" }}>al</span>
+      </div>
+  )},
+
+  { id: "mono",         caption: "03 · Monogram + wordmark",     dark: false, render: () => (
+      <div className="mono-emblem">
+        <div className="mono-circle">
+          <span className="k">K</span><span className="v">V</span>
+        </div>
+        <div className="wm">Kal<span className="v">V</span>al</div>
+      </div>
+  )},
+  { id: "mono-dk",      caption: "03 · on dark",                 dark: true,  render: () => (
+      <div className="mono-emblem">
+        <div className="mono-circle" style={{ background: "var(--cream)", color: "var(--ink)" }}>
+          <span className="k">K</span><span className="v" style={{ color: "var(--accent-deep)" }}>V</span>
+        </div>
+        <div className="wm" style={{ color: "var(--cream)" }}>Kal<span className="v" style={{ color: "var(--accent)" }}>V</span>al</div>
+      </div>
+  )},
+
+  { id: "stamp",        caption: "04 · Stamp / heritage",        dark: false, render: () => (
+      <div className="stamp">
+        <StampSymbol/>
+        <div className="wm">KAL<span className="v">V</span>AL</div>
+      </div>
+  )},
+  { id: "stamp-dk",     caption: "04 · on dark",                 dark: true,  render: () => (
+      <div className="stamp">
+        <StampSymbol inverse/>
+        <div className="wm" style={{ color: "var(--cream)" }}>KAL<span className="v" style={{ color: "var(--accent)" }}>V</span>AL</div>
+      </div>
+  )},
+
+  { id: "block",        caption: "05 · Block / poster",          dark: false, render: () => (
+      <div className="block">
+        <span className="kal">KAL</span>
+        <span className="val">VAL</span>
+      </div>
+  )},
+  { id: "block-dk",     caption: "05 · on dark",                 dark: true,  render: () => (
+      <div className="block">
+        <span className="kal">KAL</span>
+        <span className="val">VAL</span>
+      </div>
+  )},
+
+  { id: "slab",         caption: "06 · Editorial slab",          dark: false, render: () => (
+      <div className="slab">
+        <div className="slab-row">
+          <span className="slab-mark"></span>
+          <span className="slab-wm">Kal<span className="v">V</span>al</span>
+        </div>
+        <div className="slab-meta">Transfer pricing & international tax · Africa</div>
+      </div>
+  )},
+  { id: "slab-dk",      caption: "06 · on dark",                 dark: true,  render: () => (
+      <div className="slab">
+        <div className="slab-row">
+          <span className="slab-mark"></span>
+          <span className="slab-wm" style={{ color: "var(--cream)" }}>Kal<span className="v" style={{ color: "var(--accent)" }}>V</span>al</span>
+        </div>
+        <div className="slab-meta">Transfer pricing & international tax · Africa</div>
+      </div>
+  )},
+];
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="exploration" title="Six directions — light & dark variants">
+        {CONCEPTS.map(c => (
+          <DCArtboard key={c.id} id={c.id} label={c.caption} width={540} height={380}>
+            <Card caption={c.caption} dark={c.dark}>{c.render()}</Card>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

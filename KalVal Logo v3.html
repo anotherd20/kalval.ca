@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KalVal — Chevron Iterations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Archivo:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1245;
+    --ink-soft: #3a2a64;
+    --accent: #ff7a1f;
+    --accent-deep: #c54a08;
+    --cream: #f6ecd9;
+    --paper: #fbf3e0;
+    --rule: rgba(29, 18, 69, 0.16);
+  }
+  body {
+    margin: 0;
+    background: #e9e2d0;
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+  }
+
+  .logo-card {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--paper);
+  }
+  .logo-card.dark { background: var(--ink); color: var(--cream); }
+  .logo-card.accent { background: var(--accent); color: var(--ink); }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+  .caption {
+    padding: 12px 18px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(29,18,69,0.55);
+  }
+  .dark .caption { border-color: rgba(246,236,217,0.18); color: rgba(246,236,217,0.55); }
+  .accent .caption { border-color: rgba(29,18,69,0.18); color: rgba(29,18,69,0.65); }
+  .caption .name {
+    font-family: 'Instrument Serif', serif;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 14px;
+    font-style: italic;
+  }
+  .swatch-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch-mini .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* Page heading */
+  .page-head {
+    padding: 36px 48px 16px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .page-head h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 48px;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+  .page-head h1 .it { font-style: italic; color: var(--accent-deep); }
+  .page-head p {
+    margin: 10px 0 0;
+    max-width: 60ch;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>KalVal chevron — <span class="it">iterations</span></h1>
+  <p>Twelve variations on the chevron/V mark from direction 2. Different chevron geometries, weights, fonts, and a couple of mark-only options for favicon use.</p>
+</div>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<script type="text/babel">
+function Card({ caption, dark, accent, children }) {
+  const cls = dark ? "dark" : accent ? "accent" : "";
+  return (
+    <div className={`logo-card ${cls}`}>
+      <div className="stage">{children}</div>
+      <div className="caption">
+        <span className="swatch-mini"><span className="dot"></span> {caption}</span>
+        <span className="name">KalVal</span>
+      </div>
+    </div>
+  );
+}
+
+// ============== Chevron SVG variants ==============
+// Each takes size + color + optional stroke for outline variants.
+
+// Original — chunky V/W shape
+function ChevA({ size = 64, color = "var(--accent)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block" }}>
+      <path d="M 14 18 L 50 86 L 86 18 L 70 18 L 50 56 L 30 18 Z" fill={color}/>
+    </svg>
+  );
+}
+
+// Sharper, narrower V (steeper diagonals)
+function ChevB({ size = 64, color = "var(--accent)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block" }}>
+      <path d="M 22 14 L 50 88 L 78 14 L 64 14 L 50 56 L 36 14 Z" fill={color}/>
+    </svg>
+  );
+}
+
+// Single solid filled triangle (mountain / peak)
+function ChevC({ size = 64, color = "var(--accent)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block" }}>
+      <path d="M 12 88 L 50 12 L 88 88 Z" fill={color}/>
+    </svg>
+  );
+}
+
+// Outline chevron only — thin stroke
+function ChevD({ size = 64, color = "var(--ink)", accent = "var(--accent-deep)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} fill="none" style={{ display: "block" }}>
+      <path d="M 16 16 L 50 84 L 84 16" stroke={accent} strokeWidth="9" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+// Double chevron (two stacked V's)
+function ChevE({ size = 64, color = "var(--accent)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} fill="none" style={{ display: "block" }}>
+      <path d="M 18 30 L 50 70 L 82 30" stroke={color} strokeWidth="11" strokeLinejoin="round" strokeLinecap="round"/>
+      <path d="M 18 54 L 50 92 L 82 54" stroke={color} strokeWidth="11" strokeLinejoin="round" strokeLinecap="round" opacity="0.45"/>
+    </svg>
+  );
+}
+
+// Calligraphic / brush-style V — two thick strokes
+function ChevF({ size = 64, color = "var(--accent)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block" }}>
+      <path d="M 12 14 L 28 14 L 50 70 L 50 84 Z" fill={color}/>
+      <path d="M 88 14 L 72 14 L 50 70 L 50 84 Z" fill={color}/>
+    </svg>
+  );
+}
+
+// Asymmetric — right side thicker (visual signature)
+function ChevG({ size = 64, color = "var(--accent)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block" }}>
+      <path d="M 18 14 L 26 14 L 50 78 L 50 90 Z" fill={color}/>
+      <path d="M 82 14 L 60 14 L 50 78 L 50 90 Z" fill={color}/>
+    </svg>
+  );
+}
+
+// Inside a circle frame (mark-only suitable)
+function ChevH({ size = 96, color = "var(--accent)", bg = "var(--ink)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block" }}>
+      <circle cx="50" cy="50" r="48" fill={bg}/>
+      <path d="M 26 34 L 50 78 L 74 34" fill="none" stroke={color} strokeWidth="11" strokeLinejoin="round" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+// Inside rounded square frame
+function ChevI({ size = 96, color = "var(--accent)", bg = "var(--ink)" }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "block" }}>
+      <rect x="2" y="2" width="96" height="96" rx="14" fill={bg}/>
+      <path d="M 26 34 L 50 78 L 74 34" fill="none" stroke={color} strokeWidth="11" strokeLinejoin="round" strokeLinecap="round"/>
+    </svg>
+  );
+}
+
+// ============== Wordmark wrappers ==============
+
+function SansLockup({ Chev, chevSize = 68, italic = true, font = "'Space Grotesk', sans-serif", weight = 700, color = "var(--ink)", accent = "var(--accent-deep)" }) {
+  return (
+    <div style={{
+      fontFamily: font,
+      fontWeight: weight,
+      fontSize: 84,
+      lineHeight: 1,
+      letterSpacing: "-0.03em",
+      color,
+      display: "inline-flex",
+      alignItems: "center",
+    }}>
+      <span>Kal</span>
+      <span style={{ margin: "0 -8px", display: "inline-flex" }}>
+        <Chev size={chevSize} color={accent}/>
+      </span>
+      <span style={{ fontStyle: italic ? "italic" : "normal", color: accent }}>al</span>
+    </div>
+  );
+}
+
+function SansLockupDark({ Chev, chevSize = 68 }) {
+  return (
+    <div style={{
+      fontFamily: "'Space Grotesk', sans-serif",
+      fontWeight: 700,
+      fontSize: 84,
+      lineHeight: 1,
+      letterSpacing: "-0.03em",
+      color: "var(--cream)",
+      display: "inline-flex",
+      alignItems: "center",
+    }}>
+      <span>Kal</span>
+      <span style={{ margin: "0 -8px", display: "inline-flex" }}>
+        <Chev size={chevSize} color="var(--accent)"/>
+      </span>
+      <span style={{ fontStyle: "italic", color: "var(--accent)" }}>al</span>
+    </div>
+  );
+}
+
+// ============== Variants ==============
+
+const VARIANTS = [
+  { id: "v1",  caption: "2.1 · Original · chunky V (recap)", render: () => (
+      <SansLockup Chev={ChevA}/>
+  )},
+  { id: "v2",  caption: "2.2 · Sharper, narrower V", render: () => (
+      <SansLockup Chev={ChevB}/>
+  )},
+  { id: "v3",  caption: "2.3 · Solid triangle / peak", render: () => (
+      <SansLockup Chev={ChevC} chevSize={58}/>
+  )},
+  { id: "v4",  caption: "2.4 · Outlined chevron stroke", render: () => (
+      <SansLockup Chev={ChevD} chevSize={64}/>
+  )},
+  { id: "v5",  caption: "2.5 · Double chevron", render: () => (
+      <SansLockup Chev={ChevE} chevSize={64}/>
+  )},
+  { id: "v6",  caption: "2.6 · Calligraphic brush V", render: () => (
+      <SansLockup Chev={ChevF} chevSize={64}/>
+  )},
+  { id: "v7",  caption: "2.7 · Heavier Archivo Black", render: () => (
+      <SansLockup Chev={ChevA} font="'Archivo', sans-serif" weight={900}/>
+  )},
+  { id: "v8",  caption: "2.8 · Manrope 800 — rounder", render: () => (
+      <SansLockup Chev={ChevA} font="'Manrope', sans-serif" weight={800}/>
+  )},
+  { id: "v9",  caption: "2.9 · No italic 'al' — single-color", render: () => (
+      <SansLockup Chev={ChevA} italic={false}/>
+  )},
+  { id: "v10", caption: "2.10 · On dark · cream + accent", dark: true, render: () => (
+      <SansLockupDark Chev={ChevA}/>
+  )},
+  { id: "v11", caption: "2.11 · Mark only · circle frame", render: () => (
+      <ChevH size={150}/>
+  )},
+  { id: "v12", caption: "2.12 · Mark only · rounded square", render: () => (
+      <ChevI size={150}/>
+  )},
+];
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="chev" title="Chevron iterations" subtitle="Pick a chevron geometry + a font weight + a frame style — I'll combine and finalize.">
+        {VARIANTS.map(c => (
+          <DCArtboard key={c.id} id={c.id} label={c.caption} width={560} height={320}>
+            <Card caption={c.caption} dark={c.dark} accent={c.accent}>{c.render()}</Card>
+          </DCArtboard>
+        ))}
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
